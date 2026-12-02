@@ -34,6 +34,7 @@
 ## Findings and open questions
 
 - Upstream build/runtime, auth bootstrap, state paths, and Railway volume/port behavior: investigate under R1; open.
+- Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
 
