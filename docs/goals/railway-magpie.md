@@ -22,7 +22,7 @@
 
 | ID | Kind | AC | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | research | 1–3 | active | Upstream/references |
+| R1 | research | 1–3 | active | [Magpie upstream runtime and persistence](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A91782b6d-75af-4dd3-80c0-3dc62dd19a35), [Reference template and Railway runtime](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ab74fa74a-74d0-4e2e-9cdb-552d6e33872b) |
 | P1 | design | 1–3 | todo | Plan and plan review |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
