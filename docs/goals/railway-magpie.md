@@ -17,7 +17,7 @@
 
 ## Plan
 
-- Railway provisioning — firm; unreviewed: [normative settings, private-first dashboard path, Composer sanitization and operations](evidence/selected-plan.md#one-normative-railway-settings-table). AC4/E1 owns actual Railway checks; the remaining ACs are local.
+- Railway provisioning — firm; reviewed @d91f50b588: [normative settings, private-first dashboard path, Composer sanitization and operations](evidence/selected-plan.md#one-normative-railway-settings-table). AC4/E1 owns actual Railway checks; remaining ACs are local.
 - Runtime and persistence — firm; unreviewed: [selected Go wrapper, derivative image, state contract and local gates](evidence/selected-plan.md#runtime-contract). One usable runtime+docs slice; S1 resolved artifact and observed upstream behavior, while the implementation gate proves the derivative.
 
 ## Work items
@@ -43,13 +43,14 @@
 - D7 — Resolve the runtime-draft trigger: select the [shared normative contract](evidence/selected-plan.md). Prefer one standard-library proxy/supervisor to nginx plus extra probe and log/signal mechanisms or an upstream source fork. Review lifecycle/security feasibility and scope independently from Composer/accounting before implementation. This replaces earlier tentative paths; no owned code is removed or rewritten.
 - D8 — [Provisioning re-review](evidence/review-selected-provisioning.md) closes B1/B2/B4 at plan level but identifies a platform constraint in B3. Native snapshots require plan entitlement; CLI file access needs a running deployment, so it is not an offline preserving export. Correct the documentation contract before I1. Keep the locally testable full-volume archive and the existing E1 scope; do not make a cloud backup subscription a deployment prerequisite.
 - D9 — [Runtime PLAN-REVIEW](evidence/review-selected-runtime.md) supports the pinned image and Go wrapper; it changes the acceptance oracles and order, not the architecture. Correct the existing unapproved P2 contract before re-review: explicit opt-in exposure on imports, lock before mutation, validate bounded core state without recovering silently, and bind readiness/shutdown to the actual supervised process. No implementation to discard or revert.
+- D10 — The conditional native-backup runbook at `d91f50b588` [passed independent recheck](evidence/review-backup-recheck.md). No change to E1, key-rotation requirements or the exact local backup/restore test. Provisioning is firm and reviewed.
 
 ## Findings and open questions
 
 - F1 — Readiness, startup web key logging and insecure proxied cookie confirmed by S1. Triage Fix: required production defaults, to address and verify in I1.
 - F2/F3/F5 — B1/B2/B4: triage Replan, resolved at plan level by the revised contract and independent provisioning re-review. Verify instructions in V1.
-- F4 — B3: triage Replan, open. Rotation and replacement pass; backup entitlement and stopped-CLI export need correction. Preserve the verified-backup prerequisite; distinguish native-entitled offline snapshots, tested local tar and any separately validated out-of-band portable recovery.
-- F6–F9 — Runtime review findings 1–4: triage Replan, open. Positive local state/credential behavior still required; unsafe defaults or proxy/UID/signal bypasses cannot count as success. Queue the runtime revision after the active backup correction because both edit `selected-plan.md`.
+- F4 — B3: triage Replan, resolved at plan level by D10. Verify instructions and local restore in V1.
+- F6–F9 — Runtime review findings 1–4: triage Replan, open. Positive local state/credential behavior still required; unsafe defaults or proxy/UID/signal bypasses cannot count as success. Runtime-only revision is active.
 - Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
