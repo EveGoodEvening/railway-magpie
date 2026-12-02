@@ -29,7 +29,7 @@
 | P1 | design | 1–3 | done | [Provisioning proposal comparison](evidence/proposal-composer.md), [runtime draft](evidence/plan-draft.md), [selection](evidence/selected-plan.md) |
 | S1 | spike | 1–3 | done | [Immutable image and route contract](evidence/spike-image.md) |
 | P2 | replan | 1–4 | done | [Provisioning recheck](evidence/review-backup-recheck.md), [runtime recheck](evidence/review-runtime-recheck.md), [signal delta approval](evidence/review-signal-delta.md) |
-| I1 | impl | 1–3 | active | Implement the single reviewed runtime+docs slice and local matrix; parent gates and independent V1 still required |
+| I1 | impl | 1–3 | active | [Implement and verify Railway Magpie template](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A63d35be0-c642-4757-b6f6-d4d931c1232e); parent gates and independent V1 still required |
 | V1 | review | 1–3 | todo | Independent whole-change review |
 | E1 | impl | 4 | blocked | Create unlisted template and exercise live Railway; requires authorized workspace and published GitHub source. Do not push or deploy here. |
 
