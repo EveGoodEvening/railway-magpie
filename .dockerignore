@@ -1,0 +1,15 @@
+**
+!go.mod
+!cmd/
+!cmd/railway-magpie/
+!cmd/railway-magpie/main.go
+!internal/
+!internal/runtime/
+!internal/runtime/bootstrap_linux.go
+!internal/runtime/supervisor_linux.go
+!internal/runtime/proxy.go
+!internal/runtime/health.go
+!internal/runtime/maintenance_linux.go
+!tests/
+!tests/fixture/
+!tests/fixture/main.go
