@@ -477,14 +477,14 @@ func (h *lab) seed(t *testing.T, v, label, script, input string) []byte {
 	return h.helper(t, label, "0:0", configMount(v), "/bin/sh", input, nil, []string{"-ec", script})
 }
 
-const firstBootHeading = "### Local first boot (fresh volume only)\n"
-const offlineCLIHeading = "### Local offline native CLI\n"
-const archiveHeading = "### Local stopped-volume archive\n"
-const restoreHeading = "### Local restore from a retained clean archive\n"
+const firstBootHeading = "## Start with a fresh volume\n"
+const offlineCLIHeading = "## Run the native CLI offline\n"
+const archiveHeading = "## Back up a stopped volume\n"
+const restoreHeading = "## Restore a clean archive\n"
 
 func runbookSnippet(t *testing.T, heading string) string {
 	t.Helper()
-	doc, err := os.ReadFile("../../README.md")
+	doc, err := os.ReadFile("../../docs/local.md")
 	if err != nil {
 		t.Fatal("cannot read the local runbook")
 	}

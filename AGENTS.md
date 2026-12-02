@@ -15,3 +15,4 @@
 - In a fresh pinned image, `python3` can launch `uv` rather than an immediately available interpreter. Use base shell/coreutils for network-disabled test setup.
 - With the static Go wrapper, use process-wide credential syscalls in one PID 1 image; re-exec discards the stop latch and deadline. Same-UID peers may not read the non-dumpable wrapper's `/proc/1/exe` or `/proc/1/fd`; check its command and verify the locks by contention.
 - Put a shared stderr FIFO for Docker signal tests in a nonsticky subdirectory. Linux `protected_fifos` can reject shell redirection in sticky `/tmp` after the FIFO is chowned to the runtime UID.
+- `tests/contract` executes the literal first-boot, offline CLI, archive and restore blocks in `docs/local.md`. Update `runbookSnippet` and its heading constants when moving those blocks.
