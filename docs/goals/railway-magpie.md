@@ -18,18 +18,18 @@
 ## Plan
 
 - Railway provisioning — firm; reviewed @d91f50b588: [normative settings, private-first dashboard path, Composer sanitization and operations](evidence/selected-plan.md#one-normative-railway-settings-table). AC4/E1 owns actual Railway checks; remaining ACs are local.
-- Runtime and persistence — firm; unreviewed: [selected Go wrapper, derivative image, state contract and local gates](evidence/selected-plan.md#runtime-contract). One usable runtime+docs slice; S1 resolved artifact and observed upstream behavior, while the implementation gate proves the derivative.
-  - D11 lifecycle/L7 override (firm; unreviewed): on SIGTERM or SIGINT, clear readiness and stop admission, send the same signal to the direct child first, and enforce the existing 25-second wall-clock cutoff. Only SIGTERM promises admitted-stream drain (`MAGPIE_DRAIN=20`); test a clean completed drain and matching status. SIGINT is a native non-draining stop; test an idle instance and matching status, not drain. After either requested signal, child exit 0 or the matching signal may succeed only if there was no force, deadline or other failure. Mismatch/unexpected exit still fails. This overrides only the conflicting SIGINT drain wording in the selected plan's lifecycle and L7; all other cases remain normative.
+- Runtime and persistence — firm; reviewed @6da5378a99: [selected Go wrapper, derivative image, state contract and local gates](evidence/selected-plan.md#runtime-contract). One usable runtime+docs slice; S1 resolved artifact and observed upstream behavior, while the implementation gate proves the derivative.
+  - D11 lifecycle/L7 override (firm; reviewed @6da5378a99): on SIGTERM or SIGINT, clear readiness and stop admission, send the same signal to the direct child first, and enforce the existing 25-second wall-clock cutoff. Only SIGTERM promises admitted-stream drain (`MAGPIE_DRAIN=20`); test a clean completed drain and matching status. SIGINT is a native non-draining stop; test an idle instance and matching status, not drain. After either requested signal, child exit 0 or the matching signal may succeed only if there was no force, deadline or other failure. Mismatch/unexpected exit still fails. This overrides only the conflicting SIGINT drain wording in the selected plan's lifecycle and L7; all other cases remain normative.
 
 ## Work items
 
 | ID | Kind | AC | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | R1 | research | 1–3 | done | [Upstream](evidence/magpie-upstream.md), [platform](evidence/railway-platform.md) |
-| P1 | design | 1–3 | active | [Self-contained Railway provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ad93d7cc1-33ee-43ee-b1fe-3100bbefb579), [Railway composer-first provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A3721c1bf-85e5-418c-8100-d17802195276) |
+| P1 | design | 1–3 | done | [Provisioning proposal comparison](evidence/proposal-composer.md), [runtime draft](evidence/plan-draft.md), [selection](evidence/selected-plan.md) |
 | S1 | spike | 1–3 | done | [Immutable image and route contract](evidence/spike-image.md) |
-| P2 | replan | 1–4 | active | Reconcile runtime draft and S1; address provisioning findings before renewed plan review |
-| I1 | impl | 1–3 | todo | Template and focused gates |
+| P2 | replan | 1–4 | done | [Provisioning recheck](evidence/review-backup-recheck.md), [runtime recheck](evidence/review-runtime-recheck.md), [signal delta approval](evidence/review-signal-delta.md) |
+| I1 | impl | 1–3 | active | Implement the single reviewed runtime+docs slice and local matrix; parent gates and independent V1 still required |
 | V1 | review | 1–3 | todo | Independent whole-change review |
 | E1 | impl | 4 | blocked | Create unlisted template and exercise live Railway; requires authorized workspace and published GitHub source. Do not push or deploy here. |
 
@@ -53,7 +53,7 @@
 - F2/F3/F5 — B1/B2/B4: triage Replan, resolved at plan level by the revised contract and independent provisioning re-review. Verify instructions in V1.
 - F4 — B3: triage Replan, resolved at plan level by D10. Verify instructions and local restore in V1.
 - F6–F8 — Runtime exposure, locking and core-store rules passed plan recheck. Verify their named gates in I1/V1.
-- F9 — Runtime PID and wait semantics passed recheck except the SIGINT drain assumption. Plan delta D11 is pending independent recheck; real drain and matching exits are still required.
+- F9 — Runtime PID and wait semantics passed plan review after [D11 independent approval](evidence/review-signal-delta.md). Verify real SIGTERM drain, idle SIGINT, matching/unexpected exits and hard cutoff in I1/V1.
 - Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
@@ -72,3 +72,4 @@
 - 12: Re-check the revised backup/restore subsection while the runtime worker edits only its own scope. Reuse earlier pass evidence for unchanged provisioning controls; any unsupported backup instruction still blocks provisioning.
 - 13: Integrate the runtime-only correction and seek focused independent recheck against F6–F9. Keep the approved provisioning section unchanged. If a fixed path or acceptance oracle still disagrees with pinned upstream, resolve that exact mismatch instead of restarting architectural design.
 - 14: Correct the evidenced SIGINT oracle in the ledger's authoritative plan delta and seek focused review of that exact change. Reject adding a fake drain to SIGINT or weakening Railway SIGTERM proof.
+- 15: Implement the now-reviewed single runtime+docs slice. Reject a docs-only or unsafe raw-image checkpoint; it must build and preserve usable state across deletion/recreation. A proven upstream/runtime mismatch triggers evidence and replan, not hidden narrowing.
