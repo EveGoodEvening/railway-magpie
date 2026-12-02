@@ -23,8 +23,8 @@
 | ID | Kind | AC | Status | Evidence |
 | --- | --- | --- | --- | --- |
 | R1 | research | 1–3 | done | [Upstream](evidence/magpie-upstream.md), [platform](evidence/railway-platform.md) |
-| P1 | design | 1–3 | todo | Plan and plan review |
-| S1 | spike | 1–3 | active | Immutable image, startup, loopback and cookie evidence |
+| P1 | design | 1–3 | active | [Self-contained Railway provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ad93d7cc1-33ee-43ee-b1fe-3100bbefb579), [Railway composer-first provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A3721c1bf-85e5-418c-8100-d17802195276) |
+| S1 | spike | 1–3 | active | [Magpie immutable image and route contract spike](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ae638d61d-c0b8-48a0-a576-a7756474db83) |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
 
