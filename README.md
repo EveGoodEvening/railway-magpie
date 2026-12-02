@@ -2,9 +2,9 @@
 
 Run [Magpie](https://github.com/yetone/magpie)'s web UI and gateway on one Railway HTTPS domain. This repo adds a Go supervisor to the published Magpie image and keeps application state on a single `/config` volume.
 
-Manual setup only; no published Railway template yet.
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/WuCDtR?referralCode=0zxsdD&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-## Deploy a fresh instance
+## Deploy a fresh instance manually
 
 > **Importing or restoring data?** [Verify the volume offline before starting Magpie](docs/recovery.md#before-first-start). Removing public ingress does not block outbound traffic.
 
