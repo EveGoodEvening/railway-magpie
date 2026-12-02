@@ -13,10 +13,12 @@
 1. A Railway-compatible repository template builds and runs a pinned upstream [Magpie](https://github.com/yetone/magpie) revision using the [T3 template](https://github.com/tpkowastaken/railway-t3-code) as a reference.
 2. Magpie login credentials/auth and durable config survive replacing the container with its original volume reattached; verify actual upstream state paths, permissions and first-boot behavior rather than relying on a path name alone.
 3. Document Railway deployment, required variables/settings, volume attachment, first login, and backup/redeploy expectations. The deployment does not expose a credential-setup or application surface without the intended access control.
+4. An authorized owner can turn the repository into a shareable Railway Composer template and validate a fresh live deployment and same-volume replacement over Railway HTTPS. Record live evidence and use only an actual template URL. External gate: requires an accessible published source branch, authorized Railway workspace and permission to create/deploy resources.
 
 ## Plan
 
-- Deployment and persistence: unknown-until(upstream and Railway contracts established); unreviewed.
+- Railway provisioning — firm; unreviewed: one Composer service backed by this repository, one `/config` volume, one HTTPS ingress, and one replica. Provide a complete manual GitHub/dashboard setup that stays private until entrypoint, persistent volume and stable credentials are installed. Record canonical URL, Railway readiness, shutdown, backups and rotation settings with the recipe. No legacy config-as-code, separate IaC path or placeholder Deploy button.
+- Runtime and persistence — unknown-until(runtime draft reconciled with S1); unreviewed.
 
 ## Work items
 
@@ -27,6 +29,7 @@
 | S1 | spike | 1–3 | done | [Immutable image and route contract](evidence/spike-image.md) |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
+| E1 | impl | 4 | blocked | Create unlisted template and exercise live Railway; requires authorized workspace and published GitHub source. Do not push or deploy here. |
 
 ## Decision log
 
@@ -34,6 +37,7 @@
 - D2 — New Railway services: use current Dockerfile autodetection plus explicit workspace/composer settings or current project IaC, not the reference's deprecated `railway.json`. See [Railway platform evidence](evidence/railway-platform.md). A real Deploy button requires an actual template URL; do not make one up.
 - D3 — Upstream ships a headless, single-port Web+gateway image and stores full user state under `/config`; prefer it by verified revision/digest over rebuilding the Go application and reproducing its runtime. See [upstream evidence](evidence/magpie-upstream.md). Retain the web key separately as a stable platform secret; native cookies need a Secure fix when Railway terminates TLS.
 - D4 — Pin the runnable upstream OCI index `sha256:d1075aea0215edde4518cda4ffde86da5dc8468f97d0a1c4ec85f1554d626620` (`0.1.5359`, commit `be55c45425c4df7fab3433df6d515a2192be86c6`). The [image spike](evidence/spike-image.md) proved amd64 startup. Its HTTP web endpoints return 401 without auth, it prints even a configured web key, and its cookie has no Secure flag behind HTTP ingress. The plan must include narrow readiness, startup log protection and a Secure cookie at the public boundary; merely setting the secret or forwarding HTTPS headers is insufficient.
+- D5 — Select [Composer-first plus documented manual GitHub setup](evidence/proposal-composer.md) over [Railway IaC](evidence/proposal-iac.md) for lower first-install effort, supported per-instance secret generation, and a real shareable URL. Both designs support volume/readiness, but IaC requires an authenticated plan/apply and separate domain provisioning; `ctx.randomString()` is publicly derivable, not suitable for a credential. The repository deliverable needs one settings owner, not parallel configurations. AC4 separates the original live-template intent from locally verifiable repository AC1–3; the shareable URL is blocked by workspace/publication permissions, not replaced with a fake button. D4's prebuilt verified artifact supersedes the source-build suggestion in the Composer draft.
 
 ## Findings and open questions
 
@@ -47,3 +51,4 @@
 - 3: Compare two Railway provisioning designs in parallel while upstream research completes. Reject legacy config-as-code and a fictitious Deploy button; unsupported IaC features or insecure first-boot exposure would change the design.
 - 4: Spike the published image in a scratch directory while provisioning proposals run. A missing matching digest, auth bypass, or incompatible health endpoint would change the candidate runtime; reject an expensive from-source build until the prebuilt path is tested.
 - 5: Draft the runtime and persistence acceptance plan in parallel with Railway provisioning and image probes. Do not select any contract still awaiting runtime evidence; a mismatch changes the runtime section before review.
+- 6: Compare the two provisioning proposals on first-install actions, per-instance secret safety, native shareability and drift. Choose Composer-first; no IaC fallback unless it can materially simplify a complete first install. Live creation remains an external gate, not a local success.
