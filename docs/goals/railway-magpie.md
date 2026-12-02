@@ -22,7 +22,7 @@
 
 | ID | Kind | AC | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | research | 1–3 | todo | Upstream/references |
+| R1 | research | 1–3 | active | Upstream/references |
 | P1 | design | 1–3 | todo | Plan and plan review |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
@@ -38,3 +38,4 @@
 ## Iteration log
 
 - 1: Initialize the ledger; no existing artifact to adopt. Upstream or platform constraints will determine the plan.
+- 2: Parallel contract research (Magpie versus Railway/reference); reject guessing paths or launching a prototype before identifying actual contracts. Unstable upstream or incompatible auth/storage changes will determine the design.
