@@ -24,7 +24,7 @@
 | --- | --- | --- | --- | --- |
 | R1 | research | 1–3 | done | [Upstream](evidence/magpie-upstream.md), [platform](evidence/railway-platform.md) |
 | P1 | design | 1–3 | active | [Self-contained Railway provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ad93d7cc1-33ee-43ee-b1fe-3100bbefb579), [Railway composer-first provisioning proposal](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A3721c1bf-85e5-418c-8100-d17802195276) |
-| S1 | spike | 1–3 | active | [Magpie immutable image and route contract spike](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ae638d61d-c0b8-48a0-a576-a7756474db83) |
+| S1 | spike | 1–3 | done | [Immutable image and route contract](evidence/spike-image.md) |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
 
@@ -33,10 +33,11 @@
 - D1 — Resume vs initialize: `git status`, `git worktree list` and the root listing show an empty, unborn repository with no existing plans or code; initialize the tracker at `docs/goals/railway-magpie.md`.
 - D2 — New Railway services: use current Dockerfile autodetection plus explicit workspace/composer settings or current project IaC, not the reference's deprecated `railway.json`. See [Railway platform evidence](evidence/railway-platform.md). A real Deploy button requires an actual template URL; do not make one up.
 - D3 — Upstream ships a headless, single-port Web+gateway image and stores full user state under `/config`; prefer it by verified revision/digest over rebuilding the Go application and reproducing its runtime. See [upstream evidence](evidence/magpie-upstream.md). Retain the web key separately as a stable platform secret; native cookies need a Secure fix when Railway terminates TLS.
+- D4 — Pin the runnable upstream OCI index `sha256:d1075aea0215edde4518cda4ffde86da5dc8468f97d0a1c4ec85f1554d626620` (`0.1.5359`, commit `be55c45425c4df7fab3433df6d515a2192be86c6`). The [image spike](evidence/spike-image.md) proved amd64 startup. Its HTTP web endpoints return 401 without auth, it prints even a configured web key, and its cookie has no Secure flag behind HTTP ingress. The plan must include narrow readiness, startup log protection and a Secure cookie at the public boundary; merely setting the secret or forwarding HTTPS headers is insufficient.
 
 ## Findings and open questions
 
-- Upstream build/runtime, auth bootstrap, state paths, and Railway volume/port behavior: researched under R1. Image availability, direct/edge route behavior and safe bootstrap remain to be tested under S1 and I1.
+- F1 — Readiness, startup web key logging and insecure proxied cookie confirmed by S1. Triage Fix: required production defaults, to address and verify in I1.
 - Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
