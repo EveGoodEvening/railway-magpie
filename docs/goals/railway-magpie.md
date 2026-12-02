@@ -30,6 +30,7 @@
 ## Decision log
 
 - D1 — Resume vs initialize: `git status`, `git worktree list` and the root listing show an empty, unborn repository with no existing plans or code; initialize the tracker at `docs/goals/railway-magpie.md`.
+- D2 — New Railway services: use current Dockerfile autodetection plus explicit workspace/composer settings or current project IaC, not the reference's deprecated `railway.json`. See [Railway platform evidence](evidence/railway-platform.md). A real Deploy button requires an actual template URL; do not make one up.
 
 ## Findings and open questions
 
@@ -40,3 +41,4 @@
 
 - 1: Initialize the ledger; no existing artifact to adopt. Upstream or platform constraints will determine the plan.
 - 2: Parallel contract research (Magpie versus Railway/reference); reject guessing paths or launching a prototype before identifying actual contracts. Unstable upstream or incompatible auth/storage changes will determine the design.
+- 3: Compare two Railway provisioning designs in parallel while upstream research completes. Reject legacy config-as-code and a fictitious Deploy button; unsupported IaC features or insecure first-boot exposure would change the design.
