@@ -22,8 +22,9 @@
 
 | ID | Kind | AC | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | research | 1–3 | active | [Magpie upstream runtime and persistence](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3A91782b6d-75af-4dd3-80c0-3dc62dd19a35), [Reference template and Railway runtime](t3-thread://v2/97c551f1-aa14-49f0-a159-f347ef586a04/thread:delegated-task:command%3Amcp%3Aff1012ec-ed41-4cf8-90f6-3d03c324801b%3Adelegate-task%3Ab74fa74a-74d0-4e2e-9cdb-552d6e33872b) |
+| R1 | research | 1–3 | done | [Upstream](evidence/magpie-upstream.md), [platform](evidence/railway-platform.md) |
 | P1 | design | 1–3 | todo | Plan and plan review |
+| S1 | spike | 1–3 | active | Immutable image, startup, loopback and cookie evidence |
 | I1 | impl | 1–3 | todo | Template and focused gates |
 | V1 | review | 1–3 | todo | Independent whole-change review |
 
@@ -31,10 +32,11 @@
 
 - D1 — Resume vs initialize: `git status`, `git worktree list` and the root listing show an empty, unborn repository with no existing plans or code; initialize the tracker at `docs/goals/railway-magpie.md`.
 - D2 — New Railway services: use current Dockerfile autodetection plus explicit workspace/composer settings or current project IaC, not the reference's deprecated `railway.json`. See [Railway platform evidence](evidence/railway-platform.md). A real Deploy button requires an actual template URL; do not make one up.
+- D3 — Upstream ships a headless, single-port Web+gateway image and stores full user state under `/config`; prefer it by verified revision/digest over rebuilding the Go application and reproducing its runtime. See [upstream evidence](evidence/magpie-upstream.md). Retain the web key separately as a stable platform secret; native cookies need a Secure fix when Railway terminates TLS.
 
 ## Findings and open questions
 
-- Upstream build/runtime, auth bootstrap, state paths, and Railway volume/port behavior: investigate under R1; open.
+- Upstream build/runtime, auth bootstrap, state paths, and Railway volume/port behavior: researched under R1. Image availability, direct/edge route behavior and safe bootstrap remain to be tested under S1 and I1.
 - Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
@@ -42,3 +44,4 @@
 - 1: Initialize the ledger; no existing artifact to adopt. Upstream or platform constraints will determine the plan.
 - 2: Parallel contract research (Magpie versus Railway/reference); reject guessing paths or launching a prototype before identifying actual contracts. Unstable upstream or incompatible auth/storage changes will determine the design.
 - 3: Compare two Railway provisioning designs in parallel while upstream research completes. Reject legacy config-as-code and a fictitious Deploy button; unsupported IaC features or insecure first-boot exposure would change the design.
+- 4: Spike the published image in a scratch directory while provisioning proposals run. A missing matching digest, auth bypass, or incompatible health endpoint would change the candidate runtime; reject an expensive from-source build until the prebuilt path is tested.
