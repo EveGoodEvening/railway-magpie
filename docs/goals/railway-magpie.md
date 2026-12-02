@@ -45,3 +45,4 @@
 - 2: Parallel contract research (Magpie versus Railway/reference); reject guessing paths or launching a prototype before identifying actual contracts. Unstable upstream or incompatible auth/storage changes will determine the design.
 - 3: Compare two Railway provisioning designs in parallel while upstream research completes. Reject legacy config-as-code and a fictitious Deploy button; unsupported IaC features or insecure first-boot exposure would change the design.
 - 4: Spike the published image in a scratch directory while provisioning proposals run. A missing matching digest, auth bypass, or incompatible health endpoint would change the candidate runtime; reject an expensive from-source build until the prebuilt path is tested.
+- 5: Draft the runtime and persistence acceptance plan in parallel with Railway provisioning and image probes. Do not select any contract still awaiting runtime evidence; a mismatch changes the runtime section before review.
