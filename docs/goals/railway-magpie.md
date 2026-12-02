@@ -19,6 +19,7 @@
 
 - Railway provisioning — firm; reviewed @d91f50b588: [normative settings, private-first dashboard path, Composer sanitization and operations](evidence/selected-plan.md#one-normative-railway-settings-table). AC4/E1 owns actual Railway checks; remaining ACs are local.
 - Runtime and persistence — firm; unreviewed: [selected Go wrapper, derivative image, state contract and local gates](evidence/selected-plan.md#runtime-contract). One usable runtime+docs slice; S1 resolved artifact and observed upstream behavior, while the implementation gate proves the derivative.
+  - D11 lifecycle/L7 override (firm; unreviewed): on SIGTERM or SIGINT, clear readiness and stop admission, send the same signal to the direct child first, and enforce the existing 25-second wall-clock cutoff. Only SIGTERM promises admitted-stream drain (`MAGPIE_DRAIN=20`); test a clean completed drain and matching status. SIGINT is a native non-draining stop; test an idle instance and matching status, not drain. After either requested signal, child exit 0 or the matching signal may succeed only if there was no force, deadline or other failure. Mismatch/unexpected exit still fails. This overrides only the conflicting SIGINT drain wording in the selected plan's lifecycle and L7; all other cases remain normative.
 
 ## Work items
 
@@ -44,13 +45,15 @@
 - D8 — [Provisioning re-review](evidence/review-selected-provisioning.md) closes B1/B2/B4 at plan level but identifies a platform constraint in B3. Native snapshots require plan entitlement; CLI file access needs a running deployment, so it is not an offline preserving export. Correct the documentation contract before I1. Keep the locally testable full-volume archive and the existing E1 scope; do not make a cloud backup subscription a deployment prerequisite.
 - D9 — [Runtime PLAN-REVIEW](evidence/review-selected-runtime.md) supports the pinned image and Go wrapper; it changes the acceptance oracles and order, not the architecture. Correct the existing unapproved P2 contract before re-review: explicit opt-in exposure on imports, lock before mutation, validate bounded core state without recovering silently, and bind readiness/shutdown to the actual supervised process. No implementation to discard or revert.
 - D10 — The conditional native-backup runbook at `d91f50b588` [passed independent recheck](evidence/review-backup-recheck.md). No change to E1, key-rotation requirements or the exact local backup/restore test. Provisioning is firm and reviewed.
+- D11 — [Runtime recheck](evidence/review-runtime-recheck.md) passes F6–F8 and F9 except its SIGINT drain assumption. Apply the evidence-backed plan delta below instead of revisiting the wrapper architecture; no owned implementation to remove, rewrite, or preserve. This changes only the test oracle for SIGINT, where the pinned upstream does not drain; the Railway SIGTERM requirement and both hard cutoffs remain.
 
 ## Findings and open questions
 
 - F1 — Readiness, startup web key logging and insecure proxied cookie confirmed by S1. Triage Fix: required production defaults, to address and verify in I1.
 - F2/F3/F5 — B1/B2/B4: triage Replan, resolved at plan level by the revised contract and independent provisioning re-review. Verify instructions in V1.
 - F4 — B3: triage Replan, resolved at plan level by D10. Verify instructions and local restore in V1.
-- F6–F9 — Runtime review findings 1–4: triage Replan, open. Positive local state/credential behavior still required; unsafe defaults or proxy/UID/signal bypasses cannot count as success. Runtime-only revision is active.
+- F6–F8 — Runtime exposure, locking and core-store rules passed plan recheck. Verify their named gates in I1/V1.
+- F9 — Runtime PID and wait semantics passed recheck except the SIGINT drain assumption. Plan delta D11 is pending independent recheck; real drain and matching exits are still required.
 - Local runtime gate: Docker daemon 29.9.2 (`linux/x86_64`, systemd cgroup v2) and Buildx 0.38.1 are reachable. A real container/volume gate is available; if builds are heavy, constrain daemon-side build workers as well as running the CLI through `heavy-gate`.
 
 ## Iteration log
@@ -68,3 +71,4 @@
 - 11: Integrate the backup correction and revise the runtime specification against F6–F9. Keep the chosen architecture, one settings source and acceptance scope; reject testing only the happy path or introducing a parallel auth model. Re-review both fixes afterward.
 - 12: Re-check the revised backup/restore subsection while the runtime worker edits only its own scope. Reuse earlier pass evidence for unchanged provisioning controls; any unsupported backup instruction still blocks provisioning.
 - 13: Integrate the runtime-only correction and seek focused independent recheck against F6–F9. Keep the approved provisioning section unchanged. If a fixed path or acceptance oracle still disagrees with pinned upstream, resolve that exact mismatch instead of restarting architectural design.
+- 14: Correct the evidenced SIGINT oracle in the ledger's authoritative plan delta and seek focused review of that exact change. Reject adding a fake drain to SIGINT or weakening Railway SIGTERM proof.
